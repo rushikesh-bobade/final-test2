@@ -42,9 +42,9 @@ Output: "y"
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.3 MB  
-**Submitted:** 2026-12-10T19:59:09.331Z  
+**Runtime:** 1 ms (beats 99.83%)  
+**Memory:** 42.2 MB (beats 97.00%)  
+**Submitted:** 2026-12-10T20:00:12.928Z  
 
 ```java
 
