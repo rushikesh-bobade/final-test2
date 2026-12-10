@@ -42,7 +42,7 @@ Each character of $s$, $s[i] \in \{a-z, A-Z, \textit{space}\}$
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-10T20:04:30.996Z  
+**Submitted:** 2026-12-10T20:04:52.875Z  
 
 ```java
 import java.io.*;
