@@ -13,7 +13,7 @@ Return the letter that was added to `t`.
  
 
 Original
-C++
+JavaScript
  **Example 1:** 
 
 ```
@@ -41,28 +41,30 @@ Output: "y"
 
 ## Solution
 
-**Language:** C++  
+**Language:** JavaScript  
 **Runtime:** 0 ms  
-**Memory:** 7.7 MB  
-**Submitted:** 2026-12-10T20:01:09.396Z  
+**Memory:** 55.3 MB  
+**Submitted:** 2026-12-10T19:59:37.174Z  
 
-```cpp
+```js
+/**
+ * @param {string} s
+ * @param {string} t
+ * @return {character}
+ */
 
-class Solution {
-public:
-    char findTheDifference(string s, string t) {
-        char ans = 0;
+var findTheDifference = function(s, t) {
+    let result = 0;
 
-        for (char ch : s) {
-            ans ^= ch;
-        }
-
-        for (char ch : t) {
-            ans ^= ch;
-        }
-
-        return ans;
+    for (let ch of s) {
+        result ^= ch.charCodeAt(0);
     }
+
+    for (let ch of t) {
+        result ^= ch.charCodeAt(0);
+    }
+
+    return String.fromCharCode(result);
 };
 
 ```
