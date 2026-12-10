@@ -43,8 +43,8 @@ Output: "y"
 
 **Language:** Java  
 **Runtime:** 1 ms (beats 99.83%)  
-**Memory:** 42.2 MB (beats 97.00%)  
-**Submitted:** 2026-12-10T20:00:12.928Z  
+**Memory:** 42.7 MB (beats 54.81%)  
+**Submitted:** 2026-12-10T19:59:13.608Z  
 
 ```java
 
