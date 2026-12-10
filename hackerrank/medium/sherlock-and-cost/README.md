@@ -53,128 +53,89 @@ For each test case, print the maximum sum on a separate line.
 
 ## Solution
 
-**Language:** C++  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-10T20:06:58.812Z  
+**Submitted:** 2026-12-10T20:11:07.252Z  
 
-```cpp
-#include <bits/stdc++.h>
+```java
+import java.io.*;
+import java.math.*;
+import java.security.*;
+import java.text.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.*;
+import java.util.regex.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Collectors.toList;
 
-using namespace std;
+class Result {
 
-string ltrim(const string &);
-string rtrim(const string &);
-vector<string> split(const string &);
+    /*
+     * Complete the 'cost' function below.
+     *
+     * The function is expected to return an INTEGER.
+     * The function accepts INTEGER_ARRAY B as parameter.
+     */
 
-/*
- * Complete the 'cost' function below.
- *
- * The function is expected to return an INTEGER.
- * The function accepts INTEGER_ARRAY B as parameter.
- */
-
-
-int cost(vector<int> B) {
+   
+public static int cost(List<Integer> B) {
     int n = B.size();
 
-    long long low = 0;
-    long long high = 0;
+    long low = 0;
+    long high = 0;
 
     for (int i = 1; i < n; i++) {
-        long long lowNew = max(
+
+        long lowNew = Math.max(
             low,
-            high + abs(B[i - 1] - 1)
+            high + Math.abs(B.get(i - 1) - 1)
         );
 
-        long long highNew = max(
-            low + abs(B[i] - 1),
-            high + abs(B[i] - B[i - 1])
+        long highNew = Math.max(
+            low + Math.abs(B.get(i) - 1),
+            high + Math.abs(B.get(i) - B.get(i - 1))
         );
 
         low = lowNew;
         high = highNew;
     }
 
-    return max(low, high);
+    return (int) Math.max(low, high);
 }
 
 
-int main()
-{
-    ofstream fout(getenv("OUTPUT_PATH"));
+}
 
-    string t_temp;
-    getline(cin, t_temp);
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
 
-    int t = stoi(ltrim(rtrim(t_temp)));
+        int t = Integer.parseInt(bufferedReader.readLine().trim());
 
-    for (int t_itr = 0; t_itr < t; t_itr++) {
-        string n_temp;
-        getline(cin, n_temp);
+        IntStream.range(0, t).forEach(tItr -> {
+            try {
+                int n = Integer.parseInt(bufferedReader.readLine().trim());
 
-        int n = stoi(ltrim(rtrim(n_temp)));
+                List<Integer> B = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
+                    .map(Integer::parseInt)
+                    .collect(toList());
 
-        string B_temp_temp;
-        getline(cin, B_temp_temp);
+                int result = Result.cost(B);
 
-        vector<string> B_temp = split(rtrim(B_temp_temp));
+                bufferedWriter.write(String.valueOf(result));
+                bufferedWriter.newLine();
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
 
-        vector<int> B(n);
-
-        for (int i = 0; i < n; i++) {
-            int B_item = stoi(B_temp[i]);
-
-            B[i] = B_item;
-        }
-
-        int result = cost(B);
-
-        fout << result << "\n";
+        bufferedReader.close();
+        bufferedWriter.close();
     }
-
-    fout.close();
-
-    return 0;
-}
-
-string ltrim(const string &str) {
-    string s(str);
-
-    s.erase(
-        s.begin(),
-        find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace)))
-    );
-
-    return s;
-}
-
-string rtrim(const string &str) {
-    string s(str);
-
-    s.erase(
-        find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(),
-        s.end()
-    );
-
-    return s;
-}
-
-vector<string> split(const string &str) {
-    vector<string> tokens;
-
-    string::size_type start = 0;
-    string::size_type end = 0;
-
-    while ((end = str.find(" ", start)) != string::npos) {
-        tokens.push_back(str.substr(start, end - start));
-
-        start = end + 1;
-    }
-
-    tokens.push_back(str.substr(start));
-
-    return tokens;
 }
 
 ```
