@@ -13,7 +13,7 @@ Return the letter that was added to `t`.
  
 
 Original
-Java
+C++
  **Example 1:** 
 
 ```
@@ -41,31 +41,29 @@ Output: "y"
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1 ms (beats 99.83%)  
-**Memory:** 42.7 MB (beats 54.81%)  
-**Submitted:** 2026-12-10T19:59:13.608Z  
+**Language:** C++  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 9.3 MB (beats 36.06%)  
+**Submitted:** 2026-12-10T20:01:36.418Z  
 
-```java
+```cpp
 
 class Solution {
-    public char findTheDifference(String s, String t) {
+public:
+    char findTheDifference(string s, string t) {
+        char ans = 0;
 
-        char result = 0;
-
-        // XOR all characters of s
-        for (char ch : s.toCharArray()) {
-            result ^= ch;
+        for (char ch : s) {
+            ans ^= ch;
         }
 
-        // XOR all characters of t
-        for (char ch : t.toCharArray()) {
-            result ^= ch;
+        for (char ch : t) {
+            ans ^= ch;
         }
 
-        return result;
+        return ans;
     }
-}
+};
 
 ```
 
