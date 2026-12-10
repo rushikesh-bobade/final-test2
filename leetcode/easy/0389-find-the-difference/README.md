@@ -42,9 +42,9 @@ Output: "y"
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 9.3 MB (beats 36.06%)  
-**Submitted:** 2026-12-10T20:01:36.418Z  
+**Runtime:** 0 ms  
+**Memory:** 7.7 MB  
+**Submitted:** 2026-12-10T20:01:09.396Z  
 
 ```cpp
 
