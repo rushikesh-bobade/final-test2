@@ -43,12 +43,12 @@ Output
 
 ## Solution
 
-**Language:** JavaScript  
+**Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:57:25.766Z  
+**Submitted:** 2026-12-11T06:57:33.674Z  
 
-```js
+```cpp
 
 import java.io.*;
 
