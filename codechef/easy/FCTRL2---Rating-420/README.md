@@ -40,9 +40,9 @@ Output
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0.12 s  
+**Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:29:50.189Z  
+**Submitted:** 2026-12-11T06:30:04.293Z  
 
 ```java
 
