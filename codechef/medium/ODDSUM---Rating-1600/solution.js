@@ -1,27 +1,19 @@
 
-import java.io.*;
+const fs = require('fs');
 
-class Codechef
-{
-    public static void main(String[] args) throws IOException
-    {
-        BufferedReader br = new BufferedReader(
-            new InputStreamReader(System.in)
-        );
+const input = fs.readFileSync(0, 'utf8').trim().split(/\s+/);
 
-        int t = Integer.parseInt(br.readLine().trim());
+let t = Number(input[0]);
+let idx = 1;
 
-        StringBuilder sb = new StringBuilder();
+let result = [];
 
-        while (t-- > 0)
-        {
-            long n = Long.parseLong(br.readLine().trim());
+while (t--) {
+    let n = BigInt(input[idx++]);
 
-            long ans = (n - 1) * (n - 2) + 1;
+    let ans = (n - 1n) * (n - 2n) + 1n;
 
-            sb.append(ans).append('\n');
-        }
-
-        System.out.print(sb);
-    }
+    result.push(ans.toString());
 }
+
+console.log(result.join('\n'));
