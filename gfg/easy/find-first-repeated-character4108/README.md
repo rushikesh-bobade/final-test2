@@ -31,30 +31,31 @@ Explanation: There is no repeated character.
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 0.09 s  
+**Language:** C++  
+**Runtime:** 0.02 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T07:03:29.929Z  
+**Submitted:** 2026-12-11T07:03:55.146Z  
 
-```java
+```cpp
 
 class Solution {
-    String firstRepChar(String s) {
-        HashSet<Character> set = new HashSet<>();
+public:
+    string firstRepChar(string s) {
+        bool seen[26] = {false};
 
-        for (int i = 0; i < s.length(); i++) {
-            char ch = s.charAt(i);
+        for (char ch : s) {
+            int index = ch - 'a';
 
-            if (set.contains(ch)) {
-                return String.valueOf(ch);
+            if (seen[index]) {
+                return string(1, ch);
             }
 
-            set.add(ch);
+            seen[index] = true;
         }
 
         return "-1";
     }
-}
+};
 
 ```
 
