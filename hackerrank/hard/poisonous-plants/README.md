@@ -39,123 +39,83 @@ $0 \le p[i] \le 10^9$
 
 ## Solution
 
-**Language:** C++  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:25:59.527Z  
+**Submitted:** 2026-12-11T06:26:26.674Z  
 
-```cpp
-#include <bits/stdc++.h>
+```java
+import java.io.*;
+import java.math.*;
+import java.security.*;
+import java.text.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.*;
+import java.util.regex.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Collectors.toList;
 
-using namespace std;
+class Result {
 
-string ltrim(const string &);
-string rtrim(const string &);
-vector<string> split(const string &);
-
-/*
- * Complete the 'poisonousPlants' function below.
- *
- * The function is expected to return an INTEGER.
- * The function accepts INTEGER_ARRAY p as parameter.
- */
+    /*
+     * Complete the 'poisonousPlants' function below.
+     *
+     * The function is expected to return an INTEGER.
+     * The function accepts INTEGER_ARRAY p as parameter.
+     */
 
 
-int poisonousPlants(vector<int> p) {
-    stack<pair<int, int>> st;
+public static int poisonousPlants(List<Integer> p) {
+    Stack<int[]> stack = new Stack<>();
     int maxDays = 0;
 
     for (int pesticide : p) {
         int days = 0;
 
-        while (!st.empty() && st.top().first >= pesticide) {
-            days = max(days, st.top().second);
-            st.pop();
+        // Remove plants with pesticide >= current plant
+        while (!stack.isEmpty() && stack.peek()[0] >= pesticide) {
+            days = Math.max(days, stack.pop()[1]);
         }
 
-        if (st.empty()) {
+        // If stack is empty, this plant will never die
+        if (stack.isEmpty()) {
             days = 0;
         } else {
             days++;
         }
 
-        maxDays = max(maxDays, days);
+        maxDays = Math.max(maxDays, days);
 
-        st.push({pesticide, days});
+        stack.push(new int[]{pesticide, days});
     }
 
     return maxDays;
 }
 
 
-int main()
-{
-    ofstream fout(getenv("OUTPUT_PATH"));
+}
 
-    string n_temp;
-    getline(cin, n_temp);
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
 
-    int n = stoi(ltrim(rtrim(n_temp)));
+        int n = Integer.parseInt(bufferedReader.readLine().trim());
 
-    string p_temp_temp;
-    getline(cin, p_temp_temp);
+        List<Integer> p = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
+            .map(Integer::parseInt)
+            .collect(toList());
 
-    vector<string> p_temp = split(rtrim(p_temp_temp));
+        int result = Result.poisonousPlants(p);
 
-    vector<int> p(n);
+        bufferedWriter.write(String.valueOf(result));
+        bufferedWriter.newLine();
 
-    for (int i = 0; i < n; i++) {
-        int p_item = stoi(p_temp[i]);
-
-        p[i] = p_item;
+        bufferedReader.close();
+        bufferedWriter.close();
     }
-
-    int result = poisonousPlants(p);
-
-    fout << result << "\n";
-
-    fout.close();
-
-    return 0;
-}
-
-string ltrim(const string &str) {
-    string s(str);
-
-    s.erase(
-        s.begin(),
-        find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace)))
-    );
-
-    return s;
-}
-
-string rtrim(const string &str) {
-    string s(str);
-
-    s.erase(
-        find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(),
-        s.end()
-    );
-
-    return s;
-}
-
-vector<string> split(const string &str) {
-    vector<string> tokens;
-
-    string::size_type start = 0;
-    string::size_type end = 0;
-
-    while ((end = str.find(" ", start)) != string::npos) {
-        tokens.push_back(str.substr(start, end - start));
-
-        start = end + 1;
-    }
-
-    tokens.push_back(str.substr(start));
-
-    return tokens;
 }
 
 ```
