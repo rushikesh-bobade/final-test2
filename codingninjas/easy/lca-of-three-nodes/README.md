@@ -104,58 +104,58 @@ For the second test case. the LCA of 5,6,7 in the given tree is 1,
 
 ## Solution
 
-**Language:** C++  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T07:13:53.584Z  
+**Submitted:** 2026-12-11T07:20:46.777Z  
 
-```cpp
+```java
 /**********************************************************
-    Following is the Binary Tree Node class structure.
+	Following is the Binary Tree Node class.
 
-    template <typename T>
-    class BinaryTreeNode {
-    public :
+	class BinaryTreeNode<T> {
 	    T data;
-	    BinaryTreeNode<T> *left;
-	    BinaryTreeNode<T> *right;
+	    BinaryTreeNode<T> left;
+	    BinaryTreeNode<T> right;
 
-	    BinaryTreeNode(T data) {
-	        this -> data = data;
-	        left = NULL;
-	        right = NULL;
+	    public BinaryTreeNode(T data) {
+		this.data = data;
 	    }
-    };
-
+	}
+	
 ***********************************************************/
 
 
+public class Solution {
 
-BinaryTreeNode<int>* findLCA(BinaryTreeNode<int>* root, int a, int b) {
-    if (root == NULL)
-        return NULL;
+    public static BinaryTreeNode<Integer> findLCA(
+            BinaryTreeNode<Integer> root, int a, int b) {
 
-    if (root->data == a || root->data == b)
-        return root;
+        if (root == null)
+            return null;
 
-    BinaryTreeNode<int>* left = findLCA(root->left, a, b);
-    BinaryTreeNode<int>* right = findLCA(root->right, a, b);
+        if (root.data == a || root.data == b)
+            return root;
 
-    if (left != NULL && right != NULL)
-        return root;
+        BinaryTreeNode<Integer> left = findLCA(root.left, a, b);
+        BinaryTreeNode<Integer> right = findLCA(root.right, a, b);
 
-    return (left != NULL) ? left : right;
-}
+        if (left != null && right != null)
+            return root;
 
-BinaryTreeNode<int>* lcaOfThreeNodes(
-    BinaryTreeNode<int>* root,
-    int node1,
-    int node2,
-    int node3
-) {
-    BinaryTreeNode<int>* lca1 = findLCA(root, node1, node2);
+        return (left != null) ? left : right;
+    }
 
-    return findLCA(root, lca1->data, node3);
+    public static BinaryTreeNode<Integer> lcaOfThreeNodes(
+            BinaryTreeNode<Integer> root,
+            int node1,
+            int node2,
+            int node3) {
+
+        BinaryTreeNode<Integer> lca1 = findLCA(root, node1, node2);
+
+        return findLCA(root, lca1.data, node3);
+    }
 }
 ```
 
