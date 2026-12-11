@@ -104,132 +104,124 @@ For the second test case. the LCA of 5,6,7 in the given tree is 1,
 
 ## Solution
 
-**Language:** JavaScript  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T07:15:38.668Z  
+**Submitted:** 2026-12-11T07:20:02.488Z  
 
-```js
-function lcaOfThreeNodes(parent, depth, n1, n2, n3) {
-    // Store all ancestors of node1
-    let ancestors = new Set();
+```py
+import queue
 
-    let curr = n1;
+class BinaryTreeNode:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
 
-    while (curr !== null) {
-        ancestors.add(curr);
-        curr = parent.get(curr);
-    }
 
-    // Find LCA of node1 and node2
-    curr = n2;
+def lcaOfThreeNodes(root, node1, node2, node3):
 
-    while (!ancestors.has(curr)) {
-        curr = parent.get(curr);
-    }
+    # Build parent map using iterative traversal
+    parent = {root.data: None}
+    stack = [root]
 
-    let lca12 = curr;
+    while stack:
+        curr = stack.pop()
 
-    // Store ancestors of lca12
-    ancestors.clear();
+        if curr.left:
+            parent[curr.left.data] = curr.data
+            stack.append(curr.left)
 
-    curr = lca12;
+        if curr.right:
+            parent[curr.right.data] = curr.data
+            stack.append(curr.right)
 
-    while (curr !== null) {
-        ancestors.add(curr);
-        curr = parent.get(curr);
-    }
+    # Find all ancestors of node1
+    ancestors = set()
+    curr = node1
 
-    // Find LCA of lca12 and node3
-    curr = n3;
+    while curr is not None:
+        ancestors.add(curr)
+        curr = parent[curr]
 
-    while (!ancestors.has(curr)) {
-        curr = parent.get(curr);
-    }
+    # Find LCA of node1 and node2
+    curr = node2
 
-    return curr;
-}
+    while curr not in ancestors:
+        curr = parent[curr]
 
-process.stdin.resume();
-process.stdin.setEncoding('ascii');
+    lca12 = curr
 
-var input_stdin = "";
-var input_stdin_array = "";
-var input_currentline = 0;
+    # Find ancestors of lca12
+    ancestors.clear()
+    curr = lca12
 
-process.stdin.on('data', function (data) {
-    input_stdin += data;
-});
+    while curr is not None:
+        ancestors.add(curr)
+        curr = parent[curr]
 
-process.stdin.on('end', function () {
-    input_stdin_array = input_stdin.trim().split("\n");
-    main();
-});
+    # Find LCA of lca12 and node3
+    curr = node3
 
-function readLine() {
-    return input_stdin_array[input_currentline++];
-}
+    while curr not in ancestors:
+        curr = parent[curr]
 
-function main() {
-    let t = parseInt(readLine().trim());
-    let output = [];
+    return curr
 
-    while (t--) {
-        let targets = readLine().trim().split(/\s+/).map(Number);
 
-        let n1 = targets[0];
-        let n2 = targets[1];
-        let n3 = targets[2];
+# Building the tree
+def buildLevelTree(levelorder):
 
-        let arr = readLine().trim().split(/\s+/).map(Number);
+    index = 0
+    length = len(levelorder)
 
-        let parent = new Map();
-        let depth = new Map();
+    if length <= 0 or levelorder[0] == -1:
+        return None
 
-        let queue = [];
-        let idx = 0;
+    root = BinaryTreeNode(levelorder[index])
+    index += 1
 
-        let root = arr[0];
+    q = queue.Queue()
+    q.put(root)
 
-        queue.push(root);
-        parent.set(root, null);
-        depth.set(root, 0);
+    while not q.empty() and index < length:
 
-        let pos = 1;
+        currentNode = q.get()
 
-        while (idx < queue.length && pos < arr.length) {
-            let node = queue[idx++];
+        leftChild = levelorder[index]
+        index += 1
 
-            // Left child
-            if (pos < arr.length && arr[pos] !== -1) {
-                let left = arr[pos];
+        if leftChild != -1:
+            leftNode = BinaryTreeNode(leftChild)
+            currentNode.left = leftNode
+            q.put(leftNode)
 
-                parent.set(left, node);
-                depth.set(left, depth.get(node) + 1);
-                queue.push(left);
-            }
-            pos++;
+        if index < length:
+            rightChild = levelorder[index]
+            index += 1
 
-            // Right child
-            if (pos < arr.length && arr[pos] !== -1) {
-                let right = arr[pos];
+            if rightChild != -1:
+                rightNode = BinaryTreeNode(rightChild)
+                currentNode.right = rightNode
+                q.put(rightNode)
 
-                parent.set(right, node);
-                depth.set(right, depth.get(node) + 1);
-                queue.push(right);
-            }
-            pos++;
-        }
+    return root
 
-        let ans = lcaOfThreeNodes(
-            parent, depth, n1, n2, n3
-        );
 
-        output.push(ans);
-    }
+# Main function
+t = int(input())
 
-    console.log(output.join('\n'));
-}
+while t > 0:
+
+    arr = list(map(int, input().split()))[:3]
+
+    li = list(map(int, input().split()))
+
+    root = buildLevelTree(li)
+
+    print(lcaOfThreeNodes(root, arr[0], arr[1], arr[2]))
+
+    t -= 1
 ```
 
 ---
