@@ -47,31 +47,31 @@ output
 
 ## Solution
 
-**Language:** Go  
-**Runtime:** 0 ms  
-**Memory:** 0 KB  
-**Submitted:** 2026-12-11T07:50:12.512Z  
+**Language:** C++  
+**Runtime:** 0 ms  
+**Memory:** 0 KB  
+**Submitted:** 2026-12-11T07:51:21.491Z  
 
-```go
+```cpp
 
-package main
+#include <bits/stdc++.h>
+using namespace std;
 
-import "fmt"
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-func main() {
-    var t int
-    fmt.Scan(&t)
+    int t;
+    cin >> t;
 
-    for ; t > 0; t-- {
-        var x, y int
-        fmt.Scan(&x, &y)
+    while (t--) {
+        int x, y;
+        cin >> x >> y;
 
-        if x > y {
-            x, y = y, x
-        }
-
-        fmt.Println(x, y)
+        cout << min(x, y) << " " << max(x, y) << "\n";
     }
+
+    return 0;
 }
 
 ```
