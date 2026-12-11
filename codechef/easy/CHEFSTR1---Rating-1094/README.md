@@ -65,13 +65,19 @@ Therefore, the answer is $1 + 1 + 1 = 3$
 
 ## Solution
 
-**Language:** Python  
-**Runtime:** 1.15s  
+**Language:** c_cpp  
+**Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:33:36.690Z  
+**Submitted:** 2026-12-11T06:34:17.362Z  
 
-```py
-# cook your dish here
+```c_cpp
+#include <stdio.h>
+
+int main() {
+	// your code goes here
+
+}
+
 
 ```
 
