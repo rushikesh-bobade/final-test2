@@ -66,26 +66,12 @@ Therefore, the answer is $1 + 1 + 1 = 3$
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0.35 s  
+**Runtime:** 1.15s  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:34:12.159Z  
+**Submitted:** 2026-12-11T06:33:17.692Z  
 
 ```py
-
 # cook your dish here
-
-t = int(input())
-
-for _ in range(t):
-    n = int(input())
-    s = list(map(int, input().split()))
-
-    ans = 0
-
-    for i in range(1, n):
-        ans += abs(s[i] - s[i - 1]) - 1
-
-    print(ans)
 
 ```
 
