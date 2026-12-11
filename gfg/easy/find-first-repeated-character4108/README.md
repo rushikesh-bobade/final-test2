@@ -31,24 +31,30 @@ Explanation: There is no repeated character.
 
 ## Solution
 
-**Language:** Python  
-**Runtime:** 0.02 s  
+**Language:** Java  
+**Runtime:** 0.09 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T07:01:33.933Z  
+**Submitted:** 2026-12-11T07:03:29.929Z  
 
-```py
+```java
 
-class Solution:
-    def firstRepChar(self, s):
-        seen = set()
+class Solution {
+    String firstRepChar(String s) {
+        HashSet<Character> set = new HashSet<>();
 
-        for ch in s:
-            if ch in seen:
-                return ch
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
 
-            seen.add(ch)
+            if (set.contains(ch)) {
+                return String.valueOf(ch);
+            }
 
-        return "-1"
+            set.add(ch);
+        }
+
+        return "-1";
+    }
+}
 
 ```
 
