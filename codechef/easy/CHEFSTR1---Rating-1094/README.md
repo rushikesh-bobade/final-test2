@@ -65,47 +65,27 @@ Therefore, the answer is $1 + 1 + 1 = 3$
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1.15s  
+**Language:** Python  
+**Runtime:** 0.35 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:33:06.944Z  
+**Submitted:** 2026-12-11T06:34:12.159Z  
 
-```java
+```py
 
-import java.util.*;
-import java.lang.*;
-import java.io.*;
+# cook your dish here
 
-class Codechef {
-    public static void main(String[] args) throws java.lang.Exception {
+t = int(input())
 
-        Scanner sc = new Scanner(System.in);
+for _ in range(t):
+    n = int(input())
+    s = list(map(int, input().split()))
 
-        int T = sc.nextInt();
+    ans = 0
 
-        while (T-- > 0) {
+    for i in range(1, n):
+        ans += abs(s[i] - s[i - 1]) - 1
 
-            int N = sc.nextInt();
-
-            long ans = 0;
-
-            int prev = sc.nextInt();
-
-            for (int i = 1; i < N; i++) {
-
-                int curr = sc.nextInt();
-
-                ans += Math.abs(curr - prev) - 1;
-
-                prev = curr;
-            }
-
-            System.out.println(ans);
-        }
-
-        sc.close();
-    }
-}
+    print(ans)
 
 ```
 
