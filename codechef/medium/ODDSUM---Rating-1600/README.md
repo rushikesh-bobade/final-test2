@@ -43,12 +43,12 @@ Output
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 0.48 s  
+**Language:** JavaScript  
+**Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:56:41.711Z  
+**Submitted:** 2026-12-11T06:57:25.766Z  
 
-```java
+```js
 
 import java.io.*;
 
