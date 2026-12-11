@@ -67,9 +67,9 @@ Output
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0.02 s  
+**Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:46:09.322Z  
+**Submitted:** 2026-12-11T06:49:44.318Z  
 
 ```py
 
