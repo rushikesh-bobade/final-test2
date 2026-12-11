@@ -66,9 +66,9 @@ Therefore, the answer is $1 + 1 + 1 = 3$
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1.15 s  
+**Runtime:** 1.15s  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:32:57.130Z  
+**Submitted:** 2026-12-11T06:33:06.944Z  
 
 ```java
 
