@@ -39,38 +39,35 @@ Output
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** N/A  
+**Language:** Go  
+**Runtime:** 0.00 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:30:04.293Z  
+**Submitted:** 2026-12-11T06:31:40.053Z  
 
-```java
+```go
 
-import java.util.*;
-import java.math.*;
-import java.io.*;
+package main
 
-class Codechef
-{
-    public static void main (String[] args) throws java.lang.Exception
-    {
-        Scanner sc = new Scanner(System.in);
+import (
+    "fmt"
+    "math/big"
+)
 
-        int t = sc.nextInt();
+func main() {
+    var t int
+    fmt.Scan(&t)
 
-        while (t-- > 0) {
-            int n = sc.nextInt();
+    for ; t > 0; t-- {
+        var n int
+        fmt.Scan(&n)
 
-            BigInteger fact = BigInteger.ONE;
+        fact := big.NewInt(1)
 
-            for (int i = 1; i <= n; i++) {
-                fact = fact.multiply(BigInteger.valueOf(i));
-            }
-
-            System.out.println(fact);
+        for i := 1; i <= n; i++ {
+            fact.Mul(fact, big.NewInt(int64(i)))
         }
 
-        sc.close();
+        fmt.Println(fact)
     }
 }
 
