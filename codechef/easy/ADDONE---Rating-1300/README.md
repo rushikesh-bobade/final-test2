@@ -69,7 +69,7 @@ Output
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T06:49:44.318Z  
+**Submitted:** 2026-12-11T06:51:15.532Z  
 
 ```py
 
@@ -78,8 +78,20 @@ Output
 t = int(input())
 
 for _ in range(t):
-    n = int(input())
-    print(n + 1)
+    n = list(input().strip())
+
+    i = len(n) - 1
+
+    while i >= 0 and n[i] == '9':
+        n[i] = '0'
+        i -= 1
+
+    if i == -1:
+        n.insert(0, '1')
+    else:
+        n[i] = chr(ord(n[i]) + 1)
+
+    print(''.join(n))
 
 ```
 
