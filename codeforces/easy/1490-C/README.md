@@ -78,9 +78,9 @@ The number $$$703657519796$$$ is represented as $$$5779^3+7993^3$$$.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 0 KB  
-**Submitted:** 2026-12-11T07:57:46.677Z  
+**Runtime:** 156 ms  
+**Memory:** 28 KB  
+**Submitted:** 2026-12-11T07:58:00.054Z  
 
 ```cpp
 
